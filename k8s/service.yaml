@@ -1,0 +1,23 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: secret-demo-env-svc
+spec:
+  selector:
+    app: secret-demo-env
+  ports:
+    - port: 80
+      targetPort: 3000
+  type: ClusterIP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: secret-demo-volume-svc
+spec:
+  selector:
+    app: secret-demo-volume
+  ports:
+    - port: 80
+      targetPort: 3000
+  type: ClusterIP
